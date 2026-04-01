@@ -20,7 +20,8 @@
   "scripts": {
     "postinstall": "electron-builder install-app-deps",
     "test": "xo && stylelint 'src/style/*.css'",
-    "release": "electron-builder build --publish always",
+    "release": "electron-builder build --publish never",
+    "publish": "electron-builder build --publish always",
     "start": "electron ."
   },
   "dependencies": {
