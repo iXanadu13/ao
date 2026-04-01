@@ -1,6 +1,9 @@
 'use strict';
 const {app, BrowserWindow, Menu, shell} = require('electron');
 const fs = require('fs');
+
+process.env.AO_USER_DATA = app.getPath('userData');
+
 const {is, readSheet} = require('./src/util');
 const file = require('./src/file');
 const menu = require('./src/menu');
@@ -14,8 +17,7 @@ const win = require('./src/win');
 
 const {log} = console;
 
-require('electron-debug')({enabled: true});
-require('electron-dl')();
+require('electron-debug')({isEnabled: true});
 require('electron-context-menu')();
 
 let exiting = false;
@@ -90,9 +92,9 @@ app.on('ready', () => {
     }
   });
 
-  webContents.on('new-window', (e, url) => {
-    e.preventDefault();
+  webContents.setWindowOpenHandler(({url}) => {
     shell.openExternal(url);
+    return {action: 'deny'};
   });
 
   webContents.on('crashed', log);

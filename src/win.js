@@ -44,6 +44,8 @@ class Win {
       titleBarStyle: 'hiddenInset',
       webPreferences: {
         nodeIntegration: false,
+        contextIsolation: false,
+        sandbox: false,
         plugins: true,
         preload: file.preload
       }
